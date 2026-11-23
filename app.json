@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "farol-expo-init",
-    "slug": "farol-expo-init",
+    "name": "Farol Digital",
+    "slug": "farol-digital",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +20,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }
