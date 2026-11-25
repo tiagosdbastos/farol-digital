@@ -14,6 +14,7 @@ export interface ThemeColors {
   textSecondary: string;
   textOnPrimary: string;
   textOnWarning: string;
+  textOnSurfaceWarning: string;
   primary: string;
   primaryActive: string;
   help: string;
@@ -45,6 +46,7 @@ export const STANDARD_COLORS: ThemeColors = {
   textSecondary: '#4D6478',
   textOnPrimary: '#FFFFFF',
   textOnWarning: '#0B2A4A',
+  textOnSurfaceWarning: '#0B2A4A',
   primary: '#1F6FD1',
   primaryActive: '#1456A0',
   help: '#FFC83D',
@@ -76,6 +78,7 @@ export const HIGH_CONTRAST_COLORS: ThemeColors = {
   textSecondary: '#FFC83D',
   textOnPrimary: '#000000',
   textOnWarning: '#000000',
+  textOnSurfaceWarning: '#FFC83D',
   primary: '#FFC83D',
   primaryActive: '#FFC83D',
   help: '#FFC83D',

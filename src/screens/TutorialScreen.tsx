@@ -8,17 +8,15 @@ import {
 } from 'react-native';
 import {
   AlertTriangle,
-  Camera,
+  ArrowLeft,
   CheckCircle2,
-  MousePointerClick,
   PartyPopper,
-  Play,
-  Send,
   ShieldCheck,
   Volume2,
 } from 'lucide-react-native';
 import { BigButton } from '../components/BigButton';
 import { ProgressBar } from '../components/ProgressBar';
+import { WhatsAppSimulator } from '../components/WhatsAppSimulator';
 import { useApp } from '../context/AppContext';
 import {
   WHATSAPP_SCAM_ALERT,
@@ -258,7 +256,7 @@ export function TutorialScreen({
               },
             ]}
           >
-            <PartyPopper size={44} color={colors.textOnWarning} />
+            <PartyPopper size={44} color={colors.textOnSurfaceWarning} />
           </View>
 
           <Text
@@ -406,130 +404,107 @@ export function TutorialScreen({
   // FASE 1: ETAPA DO TUTORIAL (Frame 06.1 / 11.3)
   return (
     <ScrollView
-      contentContainerStyle={styles.scrollContent}
+      contentContainerStyle={styles.tutorialScrollContent}
       showsVerticalScrollIndicator={false}
     >
-      <View style={styles.stepHeader}>
-        <ProgressBar
-          progress={(stepIndex + 1) / totalSteps}
-          label={`Etapa ${stepIndex + 1} de ${totalSteps}`}
-        />
-        <Text
-          style={[
-            styles.stepTitle,
-            { color: colors.textPrimary, fontSize: typography.title },
-          ]}
-        >
-          {currentStep.title}
-        </Text>
-      </View>
+      <View style={styles.tutorialTopSection}>
+        {/* Barra superior compacta: Sair e Ouvir sem roubar espaço dos botões */}
+        <View style={styles.topUtilityRow}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={handleSaveAndExit}
+            accessibilityRole="button"
+            accessibilityLabel="Sair e continuar depois"
+            style={[
+              styles.utilityPill,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <ArrowLeft size={18} color={colors.textPrimary} />
+            <Text
+              style={[
+                styles.utilityText,
+                { color: colors.textPrimary, fontSize: typography.small - 1 },
+              ]}
+            >
+              Sair
+            </Text>
+          </TouchableOpacity>
 
-      {/* Simulação visual do WhatsApp */}
-      <View
-        style={[
-          styles.mockPhone,
-          {
-            backgroundColor: colors.surface,
-            borderColor: accessibility.highContrast ? colors.border : colors.border,
-          },
-        ]}
-      >
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => speakText(currentStep.speechText)}
+            accessibilityRole="button"
+            accessibilityLabel="Ouvir instrução em voz alta"
+            style={[
+              styles.utilityPill,
+              {
+                backgroundColor: colors.help,
+                borderColor: colors.borderWarning,
+              },
+            ]}
+          >
+            <Volume2 size={18} color={colors.textOnWarning} />
+            <Text
+              style={[
+                styles.utilityText,
+                { color: colors.textOnWarning, fontSize: typography.small - 1 },
+              ]}
+            >
+              Ouvir
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.stepHeader}>
+          <ProgressBar
+            progress={(stepIndex + 1) / totalSteps}
+            label={`Etapa ${stepIndex + 1} de ${totalSteps}`}
+          />
+          <Text
+            style={[
+              styles.stepTitle,
+              { color: colors.textPrimary, fontSize: typography.subtitle + 2 },
+            ]}
+          >
+            {currentStep.title}
+          </Text>
+        </View>
+
+        {/* Simulação visual fiel ao WhatsApp — foco principal da tela */}
+        <WhatsAppSimulator
+          variant={currentStep.mockVariant}
+          tapped={tappedTarget}
+          onTapTarget={() => setTappedTarget(true)}
+        />
+
         <View
           style={[
-            styles.mockTopBar,
+            styles.instructionCard,
             {
-              backgroundColor: accessibility.highContrast ? '#111111' : '#E7F5EE',
-              borderBottomColor: colors.border,
+              backgroundColor: colors.surfaceHighlight,
+              borderColor: accessibility.highContrast
+                ? colors.help
+                : colors.borderHighlight,
             },
           ]}
         >
           <Text
             style={[
-              styles.mockAppTitle,
-              { color: colors.textPrimary, fontSize: typography.small },
-            ]}
-          >
-            {currentStep.mockVariant === 'whatsapp-safety'
-              ? 'WhatsApp • +55 11 98888-1212'
-              : 'WhatsApp (Simulação)'}
-          </Text>
-        </View>
-
-        <View style={styles.mockBody}>
-          {currentStep.mockVariant === 'whatsapp-chat' ||
-          currentStep.mockVariant === 'whatsapp-send' ? (
-            <View
-              style={[
-                styles.chatBubble,
-                {
-                  backgroundColor: accessibility.highContrast
-                    ? '#222222'
-                    : '#FFF7DC',
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.chatBubbleText,
-                  { color: colors.textPrimary, fontSize: typography.small },
-                ]}
-              >
-                Oi! Tudo bem por aí?
-              </Text>
-            </View>
-          ) : null}
-
-          {/* Área destacada interativa ("Toque aqui") */}
-          <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={() => setTappedTarget(true)}
-            accessibilityRole="button"
-            accessibilityLabel={currentStep.targetLabel}
-            style={[
-              styles.targetArea,
+              styles.instruction,
               {
-                backgroundColor: tappedTarget
-                  ? colors.surfaceSuccess
-                  : colors.surfaceWarning,
-                borderColor: tappedTarget ? colors.success : colors.borderWarning,
+                color: colors.textPrimary,
+                fontSize: typography.cardTitle,
               },
             ]}
           >
-            {currentStep.mockVariant === 'whatsapp-audio' ? (
-              <Play size={28} color={colors.textOnWarning} />
-            ) : currentStep.mockVariant === 'whatsapp-send' ? (
-              <Send size={28} color={colors.textOnWarning} />
-            ) : currentStep.mockVariant === 'whatsapp-photo' ? (
-              <Camera size={28} color={colors.textOnWarning} />
-            ) : (
-              <MousePointerClick size={28} color={colors.textOnWarning} />
-            )}
-
-            <Text
-              style={[
-                styles.targetText,
-                {
-                  color: tappedTarget ? colors.textPrimary : colors.textOnWarning,
-                  fontSize: typography.body,
-                },
-              ]}
-            >
-              {tappedTarget
-                ? 'Muito bem! Agora toque em Avançar.'
-                : currentStep.targetLabel}
-            </Text>
-          </TouchableOpacity>
+            {currentStep.instruction}
+          </Text>
         </View>
       </View>
-
-      <Text
-        style={[
-          styles.instruction,
-          { color: colors.textPrimary, fontSize: typography.body },
-        ]}
-      >
-        {currentStep.instruction}
-      </Text>
 
       <View style={styles.navRow}>
         <BigButton
@@ -539,34 +514,50 @@ export function TutorialScreen({
           style={{ flex: 1 }}
         />
         <BigButton
-          title={stepIndex === totalSteps - 1 ? 'Última etapa' : 'Avançar'}
-          variant="primary"
+          title={tappedTarget ? 'Avançar' : 'Pular'}
+          variant={tappedTarget ? 'primary' : 'secondary'}
           onPress={handleNextStep}
           style={{ flex: 1 }}
         />
       </View>
-
-      <BigButton
-        title="Ouvir"
-        variant="help"
-        icon={<Volume2 size={24} color={colors.textOnWarning} />}
-        onPress={() => speakText(currentStep.speechText)}
-      />
-
-      <BigButton
-        title="Sair e continuar depois"
-        variant="secondary"
-        onPress={handleSaveAndExit}
-      />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   scrollContent: {
-    padding: SPACING.lg,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.lg,
     gap: 16,
-    paddingBottom: 96,
+  },
+  tutorialScrollContent: {
+    flexGrow: 1,
+    justifyContent: 'space-between',
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.md,
+    gap: 16,
+  },
+  tutorialTopSection: {
+    gap: 14,
+  },
+  topUtilityRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  utilityPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: RADIUS.pill,
+    borderWidth: 2,
+  },
+  utilityText: {
+    fontFamily: FONT_FAMILY.bold,
   },
   stepHeader: {
     gap: 10,
@@ -574,48 +565,14 @@ const styles = StyleSheet.create({
   stepTitle: {
     fontFamily: FONT_FAMILY.bold,
   },
-  mockPhone: {
-    borderRadius: RADIUS.card,
-    borderWidth: 2,
-    overflow: 'hidden',
-  },
-  mockTopBar: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-  },
-  mockAppTitle: {
-    fontFamily: FONT_FAMILY.bold,
-  },
-  mockBody: {
-    padding: 14,
-    gap: 12,
-  },
-  chatBubble: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 14,
-  },
-  chatBubbleText: {
-    fontFamily: FONT_FAMILY.regular,
-  },
-  targetArea: {
-    minHeight: 84,
+  instructionCard: {
     borderRadius: RADIUS.input,
-    borderWidth: 3,
-    padding: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  targetText: {
-    fontFamily: FONT_FAMILY.bold,
-    flex: 1,
+    borderWidth: 2,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
   },
   instruction: {
-    fontFamily: FONT_FAMILY.regular,
-    lineHeight: 28,
+    fontFamily: FONT_FAMILY.bold,
   },
   navRow: {
     flexDirection: 'row',
@@ -656,7 +613,7 @@ const styles = StyleSheet.create({
   bulletText: {
     fontFamily: FONT_FAMILY.regular,
     flex: 1,
-    lineHeight: 26,
+    flexShrink: 1,
   },
   confirmedPill: {
     width: '100%',
@@ -670,6 +627,7 @@ const styles = StyleSheet.create({
   confirmedText: {
     fontFamily: FONT_FAMILY.bold,
     flex: 1,
+    flexShrink: 1,
   },
   questionBlock: {
     width: '100%',

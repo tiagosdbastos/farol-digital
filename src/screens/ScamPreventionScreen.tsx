@@ -155,10 +155,10 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONT_FAMILY.bold,
     flex: 1,
+    flexShrink: 1,
   },
   subtitle: {
     fontFamily: FONT_FAMILY.regular,
-    lineHeight: 26,
   },
   card: {
     borderRadius: RADIUS.card,
@@ -174,6 +174,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontFamily: FONT_FAMILY.bold,
     flex: 1,
+    flexShrink: 1,
   },
   quoteBox: {
     borderRadius: RADIUS.input,
@@ -182,7 +183,6 @@ const styles = StyleSheet.create({
   },
   quoteText: {
     fontFamily: FONT_FAMILY.bold,
-    lineHeight: 22,
   },
   protectLabel: {
     fontFamily: FONT_FAMILY.regular,

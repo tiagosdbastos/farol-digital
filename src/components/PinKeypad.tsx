@@ -122,9 +122,12 @@ export function PinKeypad({
           ]}
         >
           <Text
+            adjustsFontSizeToFit
+            minimumFontScale={0.72}
+            numberOfLines={1}
             style={[
               styles.actionKeyText,
-              { color: colors.textPrimary, fontSize: typography.small },
+              { color: colors.textPrimary, fontSize: Math.min(typography.small, 18) },
             ]}
           >
             Apagar
@@ -175,6 +178,9 @@ export function PinKeypad({
           ]}
         >
           <Text
+            adjustsFontSizeToFit
+            minimumFontScale={0.72}
+            numberOfLines={1}
             style={[
               styles.actionKeyText,
               {
@@ -182,7 +188,7 @@ export function PinKeypad({
                   confirmDisabled || pin.length < 4
                     ? colors.disabledText
                     : colors.textOnPrimary,
-                fontSize: typography.small,
+                fontSize: Math.min(typography.small, 18),
               },
             ]}
           >
@@ -228,6 +234,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 6,
   },
   keyText: {
     fontFamily: FONT_FAMILY.bold,

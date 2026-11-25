@@ -243,13 +243,16 @@ const styles = StyleSheet.create({
   },
   nodeInfo: {
     flex: 1,
+    minWidth: 0,
     gap: 4,
   },
   nodeTitle: {
     fontFamily: FONT_FAMILY.bold,
+    flexShrink: 1,
   },
   nodeStatus: {
     fontFamily: FONT_FAMILY.bold,
+    flexShrink: 1,
   },
   footerNote: {
     borderRadius: RADIUS.card,

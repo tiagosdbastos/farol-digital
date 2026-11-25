@@ -24,6 +24,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { TextField } from '../components/TextField';
 import { useApp } from '../context/AppContext';
 import { FONT_FAMILY, RADIUS, SPACING } from '../theme/tokens';
+import { formatPhoneBr } from '../utils/phoneMask';
 
 interface RegisterScreenProps {
   onBackToWelcome: () => void;
@@ -238,11 +239,11 @@ export function RegisterScreen({ onBackToWelcome }: RegisterScreenProps) {
                     },
                   ]}
                 >
-                  <AlertCircle size={26} color={colors.textOnWarning} />
+                  <AlertCircle size={26} color={colors.textOnSurfaceWarning} />
                   <Text
                     style={[
                       styles.bannerText,
-                      { color: colors.textOnWarning, fontSize: typography.small },
+                      { color: colors.textOnSurfaceWarning, fontSize: typography.small },
                     ]}
                   >
                     {step1Error}
@@ -335,11 +336,11 @@ export function RegisterScreen({ onBackToWelcome }: RegisterScreenProps) {
                     },
                   ]}
                 >
-                  <AlertCircle size={24} color={colors.textOnWarning} />
+                  <AlertCircle size={24} color={colors.textOnSurfaceWarning} />
                   <Text
                     style={[
                       styles.bannerText,
-                      { color: colors.textOnWarning, fontSize: typography.small },
+                      { color: colors.textOnSurfaceWarning, fontSize: typography.small },
                     ]}
                   >
                     {step2Error}
@@ -357,9 +358,10 @@ export function RegisterScreen({ onBackToWelcome }: RegisterScreenProps) {
               <TextField
                 label="Telefone"
                 value={contactPhone}
-                onChangeText={setContactPhone}
-                placeholder="Ex: (11) 98888-1212"
+                onChangeText={(text) => setContactPhone(formatPhoneBr(text))}
+                placeholder="Ex: (11)98888-1212"
                 keyboardType="phone-pad"
+                maxLength={14}
               />
 
               <View
@@ -411,11 +413,11 @@ export function RegisterScreen({ onBackToWelcome }: RegisterScreenProps) {
                     },
                   ]}
                 >
-                  <AlertCircle size={24} color={colors.textOnWarning} />
+                  <AlertCircle size={24} color={colors.textOnSurfaceWarning} />
                   <Text
                     style={[
                       styles.bannerText,
-                      { color: colors.textOnWarning, fontSize: typography.small },
+                      { color: colors.textOnSurfaceWarning, fontSize: typography.small },
                     ]}
                   >
                     {step3Error}
@@ -507,7 +509,6 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: FONT_FAMILY.regular,
-    lineHeight: 26,
   },
   stepBody: {
     gap: 16,
@@ -523,7 +524,7 @@ const styles = StyleSheet.create({
   bannerText: {
     fontFamily: FONT_FAMILY.bold,
     flex: 1,
-    lineHeight: 22,
+    flexShrink: 1,
   },
   infoBox: {
     flexDirection: 'row',
@@ -535,7 +536,7 @@ const styles = StyleSheet.create({
   infoText: {
     fontFamily: FONT_FAMILY.regular,
     flex: 1,
-    lineHeight: 22,
+    flexShrink: 1,
   },
   consentBox: {
     flexDirection: 'row',
@@ -555,7 +556,7 @@ const styles = StyleSheet.create({
   consentText: {
     fontFamily: FONT_FAMILY.regular,
     flex: 1,
-    lineHeight: 22,
+    flexShrink: 1,
   },
   actions: {
     gap: 12,

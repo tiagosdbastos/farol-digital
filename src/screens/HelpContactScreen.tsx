@@ -217,14 +217,15 @@ const styles = StyleSheet.create({
   },
   contactName: {
     fontFamily: FONT_FAMILY.bold,
+    flexShrink: 1,
   },
   contactRole: {
     fontFamily: FONT_FAMILY.regular,
     marginTop: 2,
+    flexShrink: 1,
   },
   helperNote: {
     fontFamily: FONT_FAMILY.regular,
-    lineHeight: 22,
   },
   infoBox: {
     borderRadius: RADIUS.input,
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
   infoText: {
     fontFamily: FONT_FAMILY.regular,
     flex: 1,
-    lineHeight: 22,
+    flexShrink: 1,
   },
   sentContainer: {
     flex: 1,
@@ -265,6 +266,5 @@ const styles = StyleSheet.create({
   sentSub: {
     fontFamily: FONT_FAMILY.regular,
     textAlign: 'center',
-    lineHeight: 26,
   },
 });

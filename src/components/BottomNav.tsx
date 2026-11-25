@@ -59,12 +59,14 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
           >
             <Icon size={26} color={itemColor} strokeWidth={2.2} />
             <Text
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
               numberOfLines={1}
               style={[
                 styles.label,
                 {
                   color: itemColor,
-                  fontSize: Math.min(typography.label, 20),
+                  fontSize: Math.min(typography.label, 18),
                   fontFamily: isActive ? FONT_FAMILY.bold : FONT_FAMILY.regular,
                 },
               ]}

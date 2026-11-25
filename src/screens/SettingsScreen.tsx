@@ -14,6 +14,7 @@ import { PinKeypad } from '../components/PinKeypad';
 import { TextField } from '../components/TextField';
 import { useApp } from '../context/AppContext';
 import { FONT_FAMILY, RADIUS, SPACING } from '../theme/tokens';
+import { formatPhoneBr } from '../utils/phoneMask';
 
 export function SettingsScreen() {
   const {
@@ -151,7 +152,10 @@ export function SettingsScreen() {
                 speakText('Leitura em voz alta ativada.');
               }
             }}
-            trackColor={{ false: colors.progressTrack, true: colors.primary }}
+            trackColor={{
+              false: accessibility.highContrast ? '#555555' : colors.progressTrack,
+              true: colors.primary,
+            }}
             thumbColor="#FFFFFF"
           />
         </TouchableOpacity>
@@ -204,8 +208,10 @@ export function SettingsScreen() {
           <TextField
             label="Telefone"
             value={contactPhone}
-            onChangeText={setContactPhone}
+            onChangeText={(text) => setContactPhone(formatPhoneBr(text))}
+            placeholder="(11)98888-1212"
             keyboardType="phone-pad"
+            maxLength={14}
           />
           <BigButton
             title="Salvar contato"

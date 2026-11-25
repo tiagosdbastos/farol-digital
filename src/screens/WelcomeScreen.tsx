@@ -43,7 +43,11 @@ export function WelcomeScreen({
           <Text
             style={[
               styles.headline,
-              { color: colors.textPrimary, fontSize: typography.subtitle + 4 },
+              {
+                color: colors.textPrimary,
+                fontSize: typography.subtitle + 4,
+                lineHeight: Math.round((typography.subtitle + 4) * 1.24),
+              },
             ]}
           >
             Aprenda no seu ritmo, com segurança.
@@ -52,7 +56,11 @@ export function WelcomeScreen({
           <Text
             style={[
               styles.subcopy,
-              { color: colors.textSecondary, fontSize: typography.body },
+              {
+                color: colors.textSecondary,
+                fontSize: typography.body,
+                lineHeight: Math.round(typography.body * 1.35),
+              },
             ]}
           >
             Orientação simples. O app não movimenta seu dinheiro nem entra nas suas contas.
@@ -109,12 +117,10 @@ const styles = StyleSheet.create({
   headline: {
     fontFamily: FONT_FAMILY.bold,
     textAlign: 'center',
-    lineHeight: 36,
   },
   subcopy: {
     fontFamily: FONT_FAMILY.regular,
     textAlign: 'center',
-    lineHeight: 28,
   },
   actions: {
     gap: 12,

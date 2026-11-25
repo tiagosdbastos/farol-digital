@@ -83,9 +83,9 @@ export function HomeScreen({
           ]}
         >
           {accessibility.voiceEnabled ? (
-            <Volume2 size={24} color={colors.textOnWarning} />
+            <Volume2 size={24} color={colors.textOnSurfaceWarning} />
           ) : (
-            <Smile size={24} color={colors.textOnWarning} />
+            <Smile size={24} color={colors.textOnSurfaceWarning} />
           )}
         </TouchableOpacity>
       </View>
@@ -321,13 +321,16 @@ const styles = StyleSheet.create({
   },
   cardTitleWrap: {
     flex: 1,
+    minWidth: 0,
     gap: 4,
   },
   cardTitle: {
     fontFamily: FONT_FAMILY.bold,
+    flexShrink: 1,
   },
   cardSubtitle: {
     fontFamily: FONT_FAMILY.regular,
+    flexShrink: 1,
   },
   resumeCard: {
     borderRadius: RADIUS.card,

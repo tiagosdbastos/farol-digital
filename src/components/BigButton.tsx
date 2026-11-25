@@ -102,6 +102,9 @@ export function BigButton({
     >
       {icon ? <View style={styles.iconWrap}>{icon}</View> : null}
       <Text
+        adjustsFontSizeToFit
+        minimumFontScale={0.78}
+        numberOfLines={2}
         style={[
           styles.label,
           {

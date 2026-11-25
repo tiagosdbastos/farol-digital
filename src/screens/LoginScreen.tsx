@@ -104,11 +104,11 @@ export function LoginScreen({ onBackToWelcome }: LoginScreenProps) {
                 },
               ]}
             >
-              <AlertCircle size={24} color={colors.textOnWarning} />
+              <AlertCircle size={24} color={colors.textOnSurfaceWarning} />
               <Text
                 style={[
                   styles.bannerText,
-                  { color: colors.textOnWarning, fontSize: typography.small },
+                  { color: colors.textOnSurfaceWarning, fontSize: typography.small },
                 ]}
               >
                 {errorMsg}
